@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wall: #1d4a4f;
+  --color-wall-deep: #143539;
+  --color-wall-line: #37696e;
+  --color-chalk: #f1f6ef;
+  --color-chalk-dim: #abc8c6;
+  --color-flyer: #ffd94f;
+  --color-flyer-shade: #eec02c;
+  --color-ink: #1f1a12;
+  --color-ink-soft: #65561f;
+  --color-hot: #d6361c;
+  --font-sans: "Familjen Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bowlby One", Impact, sans-serif;
+}
+
+@layer base {
+  button:not(:disabled),
+  summary,
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-chalk);
+    outline-offset: 2px;
+  }
+  .flyer :focus-visible {
+    outline-color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .flyer {
+    position: relative;
+    background: var(--color-flyer);
+    color: var(--color-ink);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.28);
+  }
+  /* Two staples hold every sheet to the wall. */
+  .flyer::before,
+  .flyer::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+    background: #8d938f;
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.45);
+  }
+  .flyer::before {
+    left: 14px;
+    transform: rotate(-9deg);
+  }
+  .flyer::after {
+    right: 14px;
+    transform: rotate(6deg);
+  }
+  .btn {
+    min-height: 48px;
+    padding: 0.6rem 1.25rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-flyer);
+  }
+  .btn-hot {
+    background: var(--color-hot);
+    color: #fff;
+  }
+  .btn-line {
+    border: 2px solid currentColor;
+  }
+  .field {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 4px;
+    background: #fff6d2;
+    font-size: 1.125rem;
+  }
+  .field::placeholder {
+    color: #8a7940;
+  }
+
+  /* A tear-off tab. The slot behind it shows once the tab is gone. */
+  .tab-slot {
+    position: relative;
+    height: clamp(46px, 8.4dvh, 84px);
+  }
+  .tab {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    background: var(--color-flyer);
+    border-top: 2px dashed var(--color-ink-soft);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1;
+    touch-action: manipulation;
+    user-select: none;
+    transform-origin: top center;
+    transition: transform 0.12s ease-out;
+  }
+  .tab-slot + .tab-slot .tab {
+    border-left: 1px solid var(--color-flyer-shade);
+  }
+  .tab:not(:disabled):hover {
+    background: #ffe684;
+  }
+  .tab:not(:disabled):active {
+    transform: rotate(3deg) translateY(3px);
+  }
+  /* Not your turn: the letters step back. */
+  .tab-idle {
+    background: var(--color-flyer-shade);
+    color: var(--color-ink-soft);
+  }
+  .tab-ripped {
+    animation: rip 0.55s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .stub {
+    position: absolute;
+    inset: 0;
+    padding-top: 11px;
+    text-align: center;
+    font-size: 0.7rem;
+    line-height: 1.1;
+    color: var(--color-chalk-dim);
+    overflow: hidden;
+  }
+  .stub::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 9px;
+    background: var(--color-flyer);
+    clip-path: polygon(0 0, 100% 0, 100% 40%, 88% 90%, 74% 45%, 60% 100%, 45% 55%, 30% 95%, 16% 40%, 0 80%);
+  }
+}
+
+@keyframes rip {
+  15% {
+    transform: rotate(9deg) translateY(4px);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(38deg) translate(26px, 190px);
+    opacity: 0;
+  }
+}
+@keyframes slap {
+  from {
+    transform: rotate(-3deg) scale(1.12);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.animate-slap {
+  animation: slap 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slap {
+    animation: none;
+  }
+  .tab-ripped {
+    animation-duration: 0.01s;
+  }
+}

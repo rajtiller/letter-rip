@@ -1,0 +1,13 @@
+// The game server: a Cloudflare Worker with one Durable Object per room.
+// Deploy with `npm run deploy:party`; it prints https://letter-rip.<your-subdomain>.workers.dev
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "letter-rip",
+  "main": "party/server.ts",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": {
+    "bindings": [{ "name": "Main", "class_name": "Main" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Main"] }],
+  "observability": { "enabled": true }
+}
