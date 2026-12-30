@@ -1,7 +1,7 @@
 "use client";
 
 import { QRCodeSVG } from "qrcode.react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MAX_PLAYERS, MIN_PLAYERS } from "@/game/engine";
 import type { PlayerView } from "@/game/protocol";
 import { MAX_CUSTOM_LENGTH, MAX_NAME_LENGTH, type Settings } from "@/game/types";
@@ -87,6 +87,8 @@ export function Lobby({ view, dispatch, inviteUrl, onRename }: { view: PlayerVie
 function SettingsForm({ view, onChange }: { view: PlayerView; onChange: (patch: Partial<Settings>) => void }) {
   const s = view.settings;
   const [custom, setCustom] = useState(s.customText);
+  // Sync when host privileges (and customText) transfer to this player.
+  useEffect(() => setCustom(s.customText), [s.customText]);
   return (
     <fieldset disabled={!view.isHost} className="flex flex-col gap-4">
       <legend className="mb-3 text-lg font-bold">
