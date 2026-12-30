@@ -16,6 +16,10 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
   button:not(:disabled),
   summary,
   label:has(input:not(:disabled)) {

@@ -3,7 +3,7 @@
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { GameOver, Play, TopBar } from "@/components/Game";
-import { fetchRoom, getSavedName, isValidCode, normalizeCode, saveName } from "@/components/identity";
+import { codeFromPath, fetchRoom, getSavedName, isValidCode, saveName } from "@/components/identity";
 import { Lobby } from "@/components/Lobby";
 import { useRoom } from "@/components/useRoom";
 import type { RoomInfo } from "@/game/protocol";
@@ -13,7 +13,7 @@ type Lookup = { state: "checking" } | { state: "found"; info: RoomInfo | null } 
 
 export default function RoomPage() {
   const params = useParams<{ code: string }>();
-  const code = normalizeCode(params.code ?? "");
+  const code = codeFromPath(params.code ?? "");
   const [name, setName] = useState<string | null>(null);
   const [lookup, setLookup] = useState<Lookup>({ state: "checking" });
   const [attempt, setAttempt] = useState(0);
